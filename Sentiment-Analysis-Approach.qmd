@@ -1,0 +1,54 @@
+---
+title: "Sentiment Analysis: From Jane Austen to Amazon Product Reviews"
+author: "Ziaul Hoque"
+date: "2026-11-16"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    embed-resources: true
+    theme: cosmo
+execute:
+  warning: false
+  message: false
+---
+
+## Approach
+
+Sentiment analysis uses words and linguistic rules to estimate whether text expresses positive or negative opinions. This report first reproduces the principal Jane Austen example in Chapter 2 of *Text Mining with R* by Julia Silge and David Robinson (2017). It then extends the approach to short Amazon product-review sentences from the UCI Sentiment Labelled Sentences dataset. The extension compares the original Bing and AFINN lexicons with an additional lexicon, Loughran, and evaluates predicted sentiment against the supplied labels.
+
+The book's example examines narrative trajectories, which means changes in the balance of positive and negative words across consecutive 80 line sections of novels. Product reviews have no comparable narrative trajectory, so the extension instead measures sentiment per review. The dataset contains 500 positive and 500 negative Amazon sentences, selected from a larger collection. Thus the sample is intentionally balanced and does not represent the natural prevalence of positive reviews.
+
+**Original example and code:** Silge, J., & Robinson, D. (2017). *Text Mining with R: A Tidy Approach*, Chapter 2, "Sentiment analysis with tidy data." https://www.tidytextmining.com/sentiment . The reproduction below follows the book's code structure, with explicit join keys and modern `pivot_wider()` syntax.
+
+I will use following packages regarding completion of this assignment.
+
+## Packages
+
+```{r}
+install.packages("textdata")
+
+library(dplyr)       # data manipulation
+library(tidyr)       # reshape sentiment counts
+library(tidytext)    # tokenize text and retrieve lexicons
+library(janeaustenr) # Jane Austen novels
+library(stringr)     # identify chapter headings
+library(ggplot2)     # plots
+library(readr)       # read review text
+library(purrr)       # apply functions consistently
+library(tibble)      # tidy tables
+```
+
+## Achievement from this assignment
+
+Reproducing the Jane Austen example will demonstrates how tidy text data and dictionary joins can uncover sentiment patterns across a literary narrative. Analysis will extend to Amazon reviews demonstrates a different use case: evaluating sentiment classification against human-provided labels. The additional Loughran lexicon will provides a domain-specific contrast and shows that sentiment results depend on the words and scoring rules in each dictionary. The comparison will illustrates, why lexicon selection and coverage matter as much as the resulting score.
+
+## References
+
+Silge, J., & Robinson, D. (2017). *Text Mining with R: A Tidy Approach*. O'Reilly Media. Chapter 2: https://www.tidytextmining.com/sentiment
+
+Kotzias, D., Denil, M., de Freitas, N., & Smyth, P. (2015). From group to individual labels using deep features. *Proceedings of KDD 2015*. Dataset: *Sentiment Labelled Sentences*, UCI Machine Learning Repository. https://doi.org/10.24432/C57604
+
+Loughran, T., & McDonald, B. (2011). When is a liability not a liability? Textual analysis, dictionaries, and 10-Ks. *The Journal of Finance, 66*(1), 35–65. https://doi.org/10.1111/j.1540-6261.2010.01625.x
+
+Hutto, C. J., & Gilbert, E. (2014). VADER: A parsimonious rule-based model for sentiment analysis of social media text. *Proceedings of ICWSM*. (Background alternative; not implemented in this report.)
